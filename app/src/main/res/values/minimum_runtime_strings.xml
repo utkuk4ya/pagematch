@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="pm_book_count">
+        <item quantity="one">%d book</item>
+        <item quantity="other">%d books</item>
+    </plurals>
+    <string name="pm_refresh_running">Refreshing books in the background…</string>
+    <string name="pm_refresh_waiting">Refresh queued. Waiting for a network connection.</string>
+    <string name="pm_refresh_success">Catalog refreshed from the internet.</string>
+    <string name="pm_refresh_failed">Could not refresh the catalog. Your previous books are still available.</string>
+</resources>

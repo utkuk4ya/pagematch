@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pm_primary">#4F46A5</color>
+    <color name="pm_on_primary">#FFFFFF</color>
+    <color name="pm_secondary">#A64032</color>
+    <color name="pm_on_secondary">#FFFFFF</color>
+    <color name="pm_background">#F7F5F0</color>
+    <color name="pm_surface">#FFFCF7</color>
+    <color name="pm_surface_variant">#EAE5F1</color>
+    <color name="pm_on_surface">#232335</color>
+    <color name="pm_on_surface_variant">#5B586C</color>
+    <color name="pm_outline">#817C8D</color>
+    <color name="pm_error">#BA1A1A</color>
+    <color name="pm_cover_start">#4F46A5</color>
+    <color name="pm_cover_end">#2B2857</color>
+</resources>

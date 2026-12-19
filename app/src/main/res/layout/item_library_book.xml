@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/cardBook" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" style="@style/Widget.PageMatch.Card">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="60dp" android:layout_height="88dp" android:id="@+id/imgCover" android:src="@drawable/pm_ic_book" android:background="@drawable/pm_cover_background" android:padding="18dp" android:scaleType="centerInside" android:importantForAccessibility="no" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvBookTitle" tools:text="Norwegian Wood" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvAuthors" tools:text="Haruki Murakami" android:textAppearance="@style/TextAppearance.PageMatch.Caption" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvShelf" tools:text="Saved" android:textAppearance="@style/TextAppearance.PageMatch.Label" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnRemove" style="@style/Widget.PageMatch.Button.Text" android:text="@string/pm_remove_from_list" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

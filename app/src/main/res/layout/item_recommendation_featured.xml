@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/cardBook" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" style="@style/Widget.PageMatch.Card" app:strokeColor="?attr/colorSecondary" app:strokeWidth="1dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/pm_featured_badge" android:textAppearance="@style/TextAppearance.PageMatch.Label" android:layout_weight="1" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/tvPublishYear" tools:text="2026" android:textAppearance="@style/TextAppearance.PageMatch.Label" />
+        </LinearLayout>
+        <Space android:layout_width="match_parent" android:layout_height="16dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvBookTitle" tools:text="Your next great read" android:textAppearance="@style/TextAppearance.PageMatch.Title" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvAuthors" tools:text="Author name" android:textAppearance="@style/TextAppearance.PageMatch.Caption" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/tvMetadata" tools:text="304 pages · 4.2 / 5" android:textAppearance="@style/TextAppearance.PageMatch.Caption" android:layout_weight="1" />
+            <FrameLayout android:layout_width="64dp" android:layout_height="64dp">
+                <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_width="64dp" android:layout_height="64dp" android:id="@+id/progressMatch" android:indeterminate="false" android:max="100" android:progress="0" app:indicatorSize="60dp" app:trackThickness="4dp" app:trackColor="?attr/colorSurfaceVariant" tools:progress="83" />
+                <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/tvMatch" android:text="@string/pm_match_unknown" tools:text="83%" android:gravity="center" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
+            </FrameLayout>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pm_preference_reason" android:textAppearance="@style/TextAppearance.PageMatch.Label" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvReason" tools:text="Matches your preferred genre and length." android:textAppearance="@style/TextAppearance.PageMatch.Body" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvTags" tools:text="Fiction · Thoughtful" android:textAppearance="@style/TextAppearance.PageMatch.Caption" />
+        <Space android:layout_width="match_parent" android:layout_height="16dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <com.google.android.material.button.MaterialButton android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/btnSave" style="@style/Widget.PageMatch.Button.Primary" android:text="@string/pm_save" android:layout_weight="1" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnDetails" style="@style/Widget.PageMatch.Button.Text" android:text="@string/pm_see_details" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

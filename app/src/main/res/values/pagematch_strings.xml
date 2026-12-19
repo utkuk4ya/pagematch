@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pm_home_title">Open a new chapter.</string>
+    <string name="pm_survey_short">My preferences</string>
+    <string name="pm_refresh">Refresh books</string>
+    <string name="pm_app_name">PageMatch</string>
+    <string name="pm_empty_recs">No recommendations yet. Choose your reading preferences to get started.</string>
+    <string name="pm_back">Back</string>
+    <string name="pm_survey_heading">Reading preferences</string>
+    <string name="pm_save">Save</string>
+    <string name="pm_match_unknown">—</string>
+    <string name="pm_see_details">View details</string>
+    <string name="pm_remove_from_list">Remove from saved</string>
+    <string name="pm_minimum_gesture_help">Long press to save · Tap to view details</string>
+    <string name="pm_minimum_status">Choose your preferences to find your next book.</string>
+    <string name="pm_saved_heading">Saved books</string>
+    <string name="pm_option_fiction">Fiction</string>
+    <string name="pm_option_fantasy">Fantasy</string>
+    <string name="pm_option_mystery">Mystery</string>
+    <string name="pm_option_nonfiction">Nonfiction</string>
+    <string name="pm_genre_label">Which genre would you like to read?</string>
+    <string name="pm_option_light">Light</string>
+    <string name="pm_option_thoughtful">Thoughtful</string>
+    <string name="pm_option_exciting">Exciting</string>
+    <string name="pm_mood_label">What kind of reading mood are you in?</string>
+    <string name="pm_option_short">Short</string>
+    <string name="pm_option_medium">Medium</string>
+    <string name="pm_option_any">Any length</string>
+    <string name="pm_length_label">Book length</string>
+    <string name="pm_minimum_survey_title">What shall we read today?</string>
+    <string name="pm_show_recommendations">Show recommendations</string>
+    <string name="pm_minimum_empty_saved">Books you save will appear here.</string>
+    <string name="pm_featured_badge">FEATURED BOOK</string>
+    <string name="pm_preference_reason">Recommended for your preferences</string>
+    <string name="pm_close">Close</string>
+</resources>

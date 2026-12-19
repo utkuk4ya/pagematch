@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/root" android:orientation="vertical" android:background="@color/pm_background">
+    <com.google.android.material.appbar.MaterialToolbar android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/toolbar" app:title="@string/pm_survey_heading" app:navigationIcon="@drawable/pm_ic_back" app:navigationContentDescription="@string/pm_back" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pm_minimum_survey_title" android:textAppearance="@style/TextAppearance.PageMatch.Title" />
+            <Space android:layout_width="match_parent" android:layout_height="20dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pm_genre_label" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
+            <com.google.android.material.chip.ChipGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/chipGenre" app:singleSelection="true" app:selectionRequired="true" app:chipSpacingHorizontal="8dp">
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipFiction" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_fiction" android:tag="fiction" android:checkable="true" android:checked="true" />
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipFantasy" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_fantasy" android:tag="fantasy" android:checkable="true" android:checked="false" />
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipMystery" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_mystery" android:tag="mystery" android:checkable="true" android:checked="false" />
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipNonfiction" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_nonfiction" android:tag="nonfiction" android:checkable="true" android:checked="false" />
+            </com.google.android.material.chip.ChipGroup>
+            <Space android:layout_width="match_parent" android:layout_height="20dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pm_mood_label" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
+            <com.google.android.material.chip.ChipGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/chipMood" app:singleSelection="true" app:selectionRequired="true" app:chipSpacingHorizontal="8dp">
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipLight" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_light" android:tag="light" android:checkable="true" android:checked="true" />
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipThoughtful" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_thoughtful" android:tag="thoughtful" android:checkable="true" android:checked="false" />
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipExciting" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_exciting" android:tag="exciting" android:checkable="true" android:checked="false" />
+            </com.google.android.material.chip.ChipGroup>
+            <Space android:layout_width="match_parent" android:layout_height="20dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pm_length_label" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
+            <com.google.android.material.chip.ChipGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/chipLength" app:singleSelection="true" app:selectionRequired="true" app:chipSpacingHorizontal="8dp">
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipShort" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_short" android:tag="short" android:checkable="true" android:checked="true" />
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipMedium" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_medium" android:tag="medium" android:checkable="true" android:checked="false" />
+                <com.google.android.material.chip.Chip android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipAnyLength" style="@style/Widget.Material3.Chip.Filter" android:text="@string/pm_option_any" android:tag="any" android:checkable="true" android:checked="false" />
+            </com.google.android.material.chip.ChipGroup>
+            <Space android:layout_width="match_parent" android:layout_height="24dp" />
+            <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnShowRecommendations" style="@style/Widget.PageMatch.Button.Primary" android:text="@string/pm_show_recommendations" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

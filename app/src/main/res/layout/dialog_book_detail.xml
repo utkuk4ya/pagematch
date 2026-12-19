@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvBookTitle" android:textAppearance="@style/TextAppearance.PageMatch.Title" tools:text="Book title" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvAuthors" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" tools:text="Author name" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvMetadata" android:textAppearance="@style/TextAppearance.PageMatch.Caption" tools:text="Fiction · 240 pages · 4.2 / 5" />
+        <Space android:layout_width="match_parent" android:layout_height="16dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvDescription" android:textAppearance="@style/TextAppearance.PageMatch.Body" tools:text="A short description of the book appears here." />
+        <Space android:layout_width="match_parent" android:layout_height="16dp" />
+        <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnSave" style="@style/Widget.PageMatch.Button.Primary" android:text="@string/pm_save" />
+        <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnClose" style="@style/Widget.PageMatch.Button.Outlined" android:text="@string/pm_close" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

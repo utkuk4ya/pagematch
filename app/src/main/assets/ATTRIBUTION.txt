@@ -1,0 +1,9 @@
+The 24-record books.json is a selected and adapted subset of book-rec/public/data/books.json.
+Sources: goodbooks-10k (https://github.com/zygmuntz/goodbooks-10k) and
+book-rec (https://github.com/dlrztrk00/book-rec).
+The source metadata declares CC BY-SA 4.0 for this data; the selected dataset is
+shared under the same license: https://creativecommons.org/licenses/by-sa/4.0/.
+Changes: stable PageMatch IDs 1-24, first-author field, editorial genre/mood/featured
+labels, and newly written short Turkish descriptions. No long descriptions copied.
+Ratings are a historical source snapshot, not live ratings. Pages refer to the
+source edition. See catalog/README.md in the source package for details.
