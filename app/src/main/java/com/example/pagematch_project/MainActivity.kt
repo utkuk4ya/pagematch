@@ -1,7 +1,10 @@
 package com.example.pagematch_project
 
 import android.content.Intent
+import android.media.MediaPlayer
 import android.os.Bundle
+import android.view.GestureDetector
+import android.view.MotionEvent
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -25,6 +28,8 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
     private lateinit var binding: ActivityMainBinding
     private lateinit var bookDB: PageMatchDB
     private lateinit var adapter: RecommendationAdapter
+    private lateinit var saveSound: MediaPlayer
+    private lateinit var gestureDetector: GestureDetector
     private val bookList = ArrayList<Book>()
     private val recommendationList = ArrayList<Recommendation>()
     private val executor = Executors.newSingleThreadExecutor()
@@ -41,6 +46,16 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
             insets
         }
         bookDB = PageMatchDB.getInstance(this)
+        saveSound = MediaPlayer.create(this, R.raw.save_sound)
+        gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+                if (e1 != null && e1.x - e2.x > 200 && Math.abs(velocityX) > Math.abs(velocityY)) {
+                    startActivity(Intent(this@MainActivity, LibraryActivity::class.java))
+                    return true
+                }
+                return false
+            }
+        })
         adapter = RecommendationAdapter(recommendationList, this)
         binding.recyclerRecommendations.layoutManager = LinearLayoutManager(this)
         binding.recyclerRecommendations.adapter = adapter
@@ -117,8 +132,11 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
             try {
                 val inserted = bookDB.bookDao().save(SavedBookEntity(book.id, System.currentTimeMillis())) != -1L
                 runOnUiThread {
-                    if (!isDestroyed && !isFinishing) Toast.makeText(this,
-                        if (inserted) "Book saved." else "This book is already saved.", Toast.LENGTH_SHORT).show()
+                    if (!isDestroyed && !isFinishing) {
+                        if (inserted) saveSound.start()
+                        Toast.makeText(this,
+                            if (inserted) "Book saved." else "This book is already saved.", Toast.LENGTH_SHORT).show()
+                    }
                 }
             } catch (_: Exception) {
                 runOnUiThread { if (!isDestroyed) showError("Could not save the book.") }
@@ -138,6 +156,11 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
         dialog.show()
     }
 
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        gestureDetector.onTouchEvent(ev)
+        return super.dispatchTouchEvent(ev)
+    }
+
     private fun showError(message: String) { binding.tvError.text = message; binding.tvError.visibility = View.VISIBLE }
-    override fun onDestroy() { if (::binding.isInitialized) binding.animLoading.cancelAnimation(); executor.shutdown(); super.onDestroy() }
+    override fun onDestroy() { if (::binding.isInitialized) binding.animLoading.cancelAnimation(); if (::saveSound.isInitialized) saveSound.release(); executor.shutdown(); super.onDestroy() }
 }
