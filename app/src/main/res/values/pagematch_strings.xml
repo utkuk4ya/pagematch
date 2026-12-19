@@ -11,7 +11,7 @@
     <string name="pm_match_unknown">—</string>
     <string name="pm_see_details">View details</string>
     <string name="pm_remove_from_list">Remove from saved</string>
-    <string name="pm_minimum_gesture_help">Long press to save · Tap to view details</string>
+    <string name="pm_minimum_gesture_help">Long press to save · Tap to view details · Swipe left for saved books</string>
     <string name="pm_minimum_status">Choose your preferences to find your next book.</string>
     <string name="pm_saved_heading">Saved books</string>
     <string name="pm_option_fiction">Fiction</string>
