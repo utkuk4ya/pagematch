@@ -13,4 +13,6 @@
     <color name="pm_error">#BA1A1A</color>
     <color name="pm_cover_start">#4F46A5</color>
     <color name="pm_cover_end">#2B2857</color>
+    <!-- Fixed in both themes: matches ic_launcher_background. -->
+    <color name="pm_icon_background">#4F46A5</color>
 </resources>
