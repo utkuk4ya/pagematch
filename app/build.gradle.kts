@@ -65,6 +65,5 @@ dependencies {
     // Required once-only catalog refresh; existing lecture versions are preserved.
     implementation("androidx.work:work-runtime:2.9.1")
 
-    // Single external library, used only for the loading animation.
     implementation("com.airbnb.android:lottie:6.6.0")
 }
