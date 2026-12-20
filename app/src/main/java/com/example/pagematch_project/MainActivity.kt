@@ -18,6 +18,7 @@ import com.example.pagematch_project.adapter.RecommendationAdapter
 import com.example.pagematch_project.databinding.*
 import com.example.pagematch_project.db.PageMatchDB
 import com.example.pagematch_project.model.*
+import com.example.pagematch_project.ui.CoverBinder
 import com.example.pagematch_project.ui.LibraryActivity
 import com.example.pagematch_project.ui.SurveyActivity
 import com.example.pagematch_project.worker.RefreshBooksWorker
@@ -32,6 +33,7 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
     private lateinit var gestureDetector: GestureDetector
     private val bookList = ArrayList<Book>()
     private val recommendationList = ArrayList<Recommendation>()
+    private val savedIds = HashSet<Int>()
     private val executor = Executors.newSingleThreadExecutor()
     private var lastPreferences = ""
 
@@ -56,7 +58,7 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
                 return false
             }
         })
-        adapter = RecommendationAdapter(recommendationList, this)
+        adapter = RecommendationAdapter(recommendationList, savedIds, this)
         binding.recyclerRecommendations.layoutManager = LinearLayoutManager(this)
         binding.recyclerRecommendations.adapter = adapter
 
@@ -65,7 +67,11 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
             bookList.addAll(books)
             showBooks()
         }
-        // Initial offline catalog. Room work remains on a background thread.
+        bookDB.bookDao().observeSaved().observe(this) { saved ->
+            savedIds.clear()
+            saved.forEach { savedIds.add(it.id) }
+            adapter.notifyDataSetChanged()
+        }
         executor.execute {
             try {
                 if (bookDB.bookDao().count() == 0) {
@@ -75,14 +81,21 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
                     }
                 }
             } catch (error: Exception) {
-                runOnUiThread { if (!isDestroyed) showError(error.message ?: "Could not load books") }
+                runOnUiThread { if (!isDestroyed) showError(error.message ?: getString(R.string.pm_error_load)) }
             }
         }
-        binding.btnSurvey.setOnClickListener { startActivity(Intent(this, SurveyActivity::class.java)) }
-        binding.btnLibrary.setOnClickListener { startActivity(Intent(this, LibraryActivity::class.java)) }
-        binding.btnRefresh.setOnClickListener {
-            try { RefreshBooksWorker.enqueue(this); binding.tvError.visibility = View.GONE }
-            catch (error: Exception) { showError(error.message ?: "Could not start the refresh") }
+        binding.preferences.btnEdit.setOnClickListener { startActivity(Intent(this, SurveyActivity::class.java)) }
+        binding.toolbar.inflateMenu(R.menu.menu_main)
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.action_refresh -> {
+                    try { RefreshBooksWorker.enqueue(this); binding.tvError.visibility = View.GONE }
+                    catch (error: Exception) { showError(error.message ?: getString(R.string.pm_error_refresh)) }
+                    true
+                }
+                R.id.action_saved -> { startActivity(Intent(this, LibraryActivity::class.java)); true }
+                else -> false
+            }
         }
         WorkManager.getInstance(this).getWorkInfosForUniqueWorkLiveData(RefreshBooksWorker.UNIQUE_NAME)
             .observe(this) { infos ->
@@ -95,7 +108,9 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
                 } else if (!binding.animLoading.isAnimating) {
                     binding.animLoading.playAnimation()
                 }
-                binding.btnRefresh.isEnabled = active == null
+                val refresh = binding.toolbar.menu.findItem(R.id.action_refresh)
+                refresh.isEnabled = active == null
+                refresh.icon?.alpha = if (active == null) 255 else 90
                 when (latest?.state) {
                     WorkInfo.State.RUNNING -> binding.tvStatus.setText(R.string.pm_refresh_running)
                     WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED -> binding.tvStatus.setText(R.string.pm_refresh_waiting)
@@ -123,6 +138,13 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
         val key = "$genre|$mood|$length"
         if (lastPreferences != key) binding.recyclerRecommendations.scrollToPosition(0)
         lastPreferences = key
+        val lengthLabel = when (length) {
+            "short" -> R.string.pm_option_short
+            "medium" -> R.string.pm_option_medium
+            else -> R.string.pm_option_any
+        }
+        binding.preferences.tvPreferences.text =
+            getString(R.string.pm_triple, BookSys.genres[genre], BookSys.moods[mood], getString(lengthLabel))
         binding.tvStatus.text = resources.getQuantityString(R.plurals.pm_book_count, bookList.size, bookList.size)
         binding.tvEmpty.visibility = if (bookList.isEmpty()) View.VISIBLE else View.GONE
     }
@@ -135,21 +157,28 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
                     if (!isDestroyed && !isFinishing) {
                         if (inserted) saveSound.start()
                         Toast.makeText(this,
-                            if (inserted) "Book saved." else "This book is already saved.", Toast.LENGTH_SHORT).show()
+                            getString(if (inserted) R.string.pm_book_saved else R.string.pm_already_saved), Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (_: Exception) {
-                runOnUiThread { if (!isDestroyed) showError("Could not save the book.") }
+                runOnUiThread { if (!isDestroyed) showError(getString(R.string.pm_error_save)) }
             }
         }
     }
 
-    override fun onDetails(book: Book) {
+    override fun onDetails(row: Recommendation) {
+        val book = row.book
         val detail = DialogBookDetailBinding.inflate(layoutInflater)
+        CoverBinder.bind(detail.cover, book)
         detail.tvBookTitle.text = book.title
         detail.tvAuthors.text = book.author
-        detail.tvMetadata.text = "${BookSys.genres[book.genre]} · ${BookSys.metadata(book)}"
+        detail.tvMetadata.text = getString(R.string.pm_pair, BookSys.genres[book.genre], BookSys.metadata(book))
         detail.tvDescription.text = book.description
+        detail.tvMatch.text = getString(R.string.pm_match_percent, row.match)
+        detail.tvReason.text = row.reason
+        val saved = book.id in savedIds
+        detail.btnSave.isEnabled = !saved
+        detail.btnSave.setText(if (saved) R.string.pm_saved else R.string.pm_save)
         val dialog = MaterialAlertDialogBuilder(this).setView(detail.root).create()
         detail.btnSave.setOnClickListener { onSave(book); dialog.dismiss() }
         detail.btnClose.setOnClickListener { dialog.dismiss() }
@@ -157,7 +186,7 @@ class MainActivity : AppCompatActivity(), RecommendationAdapter.Events {
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        gestureDetector.onTouchEvent(ev)
+        if (gestureDetector.onTouchEvent(ev)) ev.action = MotionEvent.ACTION_CANCEL
         return super.dispatchTouchEvent(ev)
     }
 

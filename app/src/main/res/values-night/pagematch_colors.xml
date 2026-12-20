@@ -11,6 +11,12 @@
     <color name="pm_on_surface_variant">#CAC2D2</color>
     <color name="pm_outline">#978E9F</color>
     <color name="pm_error">#FFB4AB</color>
-    <color name="pm_cover_start">#4F46A5</color>
-    <color name="pm_cover_end">#2B2857</color>
+    <color name="pm_cover_fiction_start">#463E96</color>
+    <color name="pm_cover_fiction_end">#1F1D45</color>
+    <color name="pm_cover_fantasy_start">#66348C</color>
+    <color name="pm_cover_fantasy_end">#2B1445</color>
+    <color name="pm_cover_mystery_start">#1D5566</color>
+    <color name="pm_cover_mystery_end">#0A1F28</color>
+    <color name="pm_cover_nonfiction_start">#86441A</color>
+    <color name="pm_cover_nonfiction_end">#44200C</color>
 </resources>

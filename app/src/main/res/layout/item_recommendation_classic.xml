@@ -1,25 +1,127 @@
-<?xml version='1.0' encoding='utf-8'?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/cardBook" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" style="@style/Widget.PageMatch.Card">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <ImageView android:layout_width="76dp" android:layout_height="112dp" android:id="@+id/imgCover" android:src="@drawable/pm_ic_book" android:background="@drawable/pm_cover_background" android:padding="18dp" android:scaleType="centerInside" android:importantForAccessibility="no" />
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="12dp" android:layout_marginEnd="12dp">
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvBookTitle" tools:text="Never Let Me Go" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvAuthors" tools:text="Kazuo Ishiguro" android:textAppearance="@style/TextAppearance.PageMatch.Caption" />
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvMetadata" tools:text="2005 · 288 pages" android:textAppearance="@style/TextAppearance.PageMatch.Caption" />
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardBook"
+    style="@style/Widget.PageMatch.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+        android:baselineAligned="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/cover"
+                layout="@layout/view_cover"
+                android:layout_width="72dp"
+                android:layout_height="108dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvBookTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textAppearance="@style/TextAppearance.PageMatch.Subtitle"
+                    tools:text="Never Let Me Go" />
+
+                <TextView
+                    android:id="@+id/tvAuthors"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.PageMatch.Caption"
+                    tools:text="Kazuo Ishiguro" />
+
+                <TextView
+                    android:id="@+id/tvMetadata"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.PageMatch.Caption"
+                    tools:text="288 pages · 4.10 / 5" />
+
+                <TextView
+                    android:id="@+id/tvTags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textAppearance="@style/TextAppearance.PageMatch.Label"
+                    tools:text="Fiction · Thoughtful" />
             </LinearLayout>
-            <FrameLayout android:layout_width="64dp" android:layout_height="64dp">
-                <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_width="64dp" android:layout_height="64dp" android:id="@+id/progressMatch" android:indeterminate="false" android:max="100" android:progress="0" app:indicatorSize="60dp" app:trackThickness="4dp" app:trackColor="?attr/colorSurfaceVariant" tools:progress="83" />
-                <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/tvMatch" android:text="@string/pm_match_unknown" tools:text="83%" android:gravity="center" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
+
+            <FrameLayout
+                android:layout_width="56dp"
+                android:layout_height="56dp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progressMatch"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:indeterminate="false"
+                    android:max="100"
+                    android:progress="0"
+                    app:indicatorSize="50dp"
+                    app:trackColor="?attr/colorSurfaceVariant"
+                    app:trackThickness="4dp"
+                    tools:progress="83" />
+
+                <TextView
+                    android:id="@+id/tvMatch"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@string/pm_match_unknown"
+                    android:textAppearance="@style/TextAppearance.PageMatch.Match"
+                    tools:text="83%" />
             </FrameLayout>
         </LinearLayout>
-        <Space android:layout_width="match_parent" android:layout_height="16dp" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvReason" tools:text="Matches your preferred genre and length." android:textAppearance="@style/TextAppearance.PageMatch.Body" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvTags" tools:text="Fiction · Thoughtful" android:textAppearance="@style/TextAppearance.PageMatch.Caption" />
-        <Space android:layout_width="match_parent" android:layout_height="16dp" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <com.google.android.material.button.MaterialButton android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/btnSave" style="@style/Widget.PageMatch.Button.Primary" android:text="@string/pm_save" android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvReason"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textAppearance="@style/TextAppearance.PageMatch.BodySmall"
+            tools:text="Matches your genre (+50) · Matches your reading mood (+30)" />
+
+        <LinearLayout
+        android:baselineAligned="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDetails"
+                style="@style/Widget.PageMatch.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/pm_see_details" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                style="@style/Widget.PageMatch.Button.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/pm_save" />
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnDetails" style="@style/Widget.PageMatch.Button.Text" android:text="@string/pm_see_details" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

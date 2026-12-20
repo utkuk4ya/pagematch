@@ -3,7 +3,7 @@
     <com.google.android.material.appbar.MaterialToolbar android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/toolbar" app:title="@string/pm_survey_heading" app:navigationIcon="@drawable/pm_ic_back" app:navigationContentDescription="@string/pm_back" />
     <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pm_minimum_survey_title" android:textAppearance="@style/TextAppearance.PageMatch.Title" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pm_minimum_survey_title" android:textAppearance="@style/TextAppearance.PageMatch.Headline" />
             <Space android:layout_width="match_parent" android:layout_height="20dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pm_genre_label" android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
             <com.google.android.material.chip.ChipGroup android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/chipGenre" app:singleSelection="true" app:selectionRequired="true" app:chipSpacingHorizontal="8dp">

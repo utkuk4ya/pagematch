@@ -15,7 +15,10 @@ class CatalogTest {
     private fun rows() = BookSys.readBooks(payload().reader())
 
     @Test fun publicFileAndBootstrapContainTheSame24Books() {
-        assertEquals(File("../catalog/books.json").readText(Charsets.UTF_8), payload())
+        assertEquals(
+            Gson().fromJson(File("../catalog/books.json").readText(Charsets.UTF_8), JsonArray::class.java),
+            Gson().fromJson(payload(), JsonArray::class.java),
+        )
         val books = rows()
         assertEquals(24, books.size)
         assertEquals((1..24).toSet(), books.map { it.id }.toSet())

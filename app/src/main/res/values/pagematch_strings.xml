@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pm_home_title">Open a new chapter.</string>
-    <string name="pm_survey_short">My preferences</string>
     <string name="pm_refresh">Refresh books</string>
     <string name="pm_app_name">PageMatch</string>
     <string name="pm_empty_recs">No recommendations yet. Choose your reading preferences to get started.</string>
@@ -10,9 +8,8 @@
     <string name="pm_save">Save</string>
     <string name="pm_match_unknown">—</string>
     <string name="pm_see_details">View details</string>
-    <string name="pm_remove_from_list">Remove from saved</string>
-    <string name="pm_minimum_gesture_help">Long press to save · Tap to view details · Swipe left for saved books</string>
-    <string name="pm_minimum_status">Choose your preferences to find your next book.</string>
+    <string name="pm_remove_from_list">Remove from saved books</string>
+    <string name="pm_minimum_gesture_help">Long press to save · Swipe left for saved books</string>
     <string name="pm_saved_heading">Saved books</string>
     <string name="pm_option_fiction">Fiction</string>
     <string name="pm_option_fantasy">Fantasy</string>
@@ -33,4 +30,21 @@
     <string name="pm_featured_badge">FEATURED BOOK</string>
     <string name="pm_preference_reason">Recommended for your preferences</string>
     <string name="pm_close">Close</string>
+    <string name="pm_edit">Edit</string>
+    <string name="pm_saved">Saved</string>
+    <string name="pm_match_percent">%d%% match</string>
+    <string name="pm_remove_named">Remove %1$s from saved books</string>
+    <string name="pm_removed">Removed from saved books</string>
+    <string name="pm_undo">Undo</string>
+    <string name="pm_empty_saved_title">No saved books yet</string>
+    <string name="pm_find_books">Find books</string>
+    <string name="pm_book_saved">Book saved.</string>
+    <string name="pm_already_saved">This book is already saved.</string>
+    <string name="pm_error_load">Could not load books</string>
+    <string name="pm_error_refresh">Could not start the refresh</string>
+    <string name="pm_error_save">Could not save the book.</string>
+    <string name="pm_error_remove">Could not remove the saved book.</string>
+    <string name="pm_percent">%d%%</string>
+    <string name="pm_pair">%1$s · %2$s</string>
+    <string name="pm_triple">%1$s · %2$s · %3$s</string>
 </resources>

@@ -22,6 +22,8 @@ interface BookDao {
     fun getSaved(): List<Book>
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun save(entry: SavedBookEntity): Long
+    @Query("SELECT savedAt FROM saved_books WHERE bookId = :id")
+    fun savedAt(id: Int): Long?
     @Query("DELETE FROM saved_books WHERE bookId = :id")
     fun removeSaved(id: Int)
 }

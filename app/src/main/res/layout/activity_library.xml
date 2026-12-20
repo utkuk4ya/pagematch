@@ -1,7 +1,87 @@
-<?xml version='1.0' encoding='utf-8'?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/root" android:orientation="vertical" android:background="@color/pm_background">
-    <com.google.android.material.appbar.MaterialToolbar android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/toolbar" app:title="@string/pm_saved_heading" app:navigationIcon="@drawable/pm_ic_back" app:navigationContentDescription="@string/pm_back" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvCount" android:textAppearance="@style/TextAppearance.PageMatch.Caption" android:paddingStart="20dp" android:paddingEnd="20dp" tools:text="3 books" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvEmpty" android:text="@string/pm_minimum_empty_saved" android:padding="20dp" android:visibility="gone" />
-    <androidx.recyclerview.widget.RecyclerView android:layout_width="match_parent" android:layout_height="0dp" android:id="@+id/recyclerLibrary" android:layout_weight="1" android:padding="20dp" android:clipToPadding="false" tools:listitem="@layout/item_library_book" />
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pm_background"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        app:navigationContentDescription="@string/pm_back"
+        app:navigationIcon="@drawable/pm_ic_back"
+        app:title="@string/pm_saved_heading" />
+
+    <TextView
+        android:id="@+id/tvCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="16dp"
+        android:textAppearance="@style/TextAppearance.PageMatch.Caption"
+        tools:text="3 books" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerLibrary"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="16dp"
+        tools:listitem="@layout/item_library_book" />
+
+    <ScrollView
+        android:id="@+id/emptyState"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:ignore="ScrollViewSize"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp">
+
+            <ImageView
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:background="@drawable/pm_empty_circle"
+                android:importantForAccessibility="no"
+                android:padding="28dp"
+                android:src="@drawable/pm_ic_bookmarks" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/pm_empty_saved_title"
+                android:textAppearance="@style/TextAppearance.PageMatch.Subtitle" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/pm_minimum_empty_saved"
+                android:textAppearance="@style/TextAppearance.PageMatch.Caption" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBrowse"
+                style="@style/Widget.PageMatch.Button.Primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/pm_find_books" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

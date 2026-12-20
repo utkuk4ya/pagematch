@@ -13,6 +13,8 @@ import com.example.pagematch_project.adapter.SavedAdapter
 import com.example.pagematch_project.databinding.ActivityLibraryBinding
 import com.example.pagematch_project.db.PageMatchDB
 import com.example.pagematch_project.model.Book
+import com.example.pagematch_project.model.SavedBookEntity
+import com.google.android.material.snackbar.Snackbar
 import java.util.concurrent.Executors
 
 class LibraryActivity : AppCompatActivity() {
@@ -31,14 +33,23 @@ class LibraryActivity : AppCompatActivity() {
         binding.toolbar.setNavigationOnClickListener { finish() }
         val bookDB = PageMatchDB.getInstance(this)
         val bookList = ArrayList<Book>()
-        val adapter = SavedAdapter(bookList) { id ->
+        val adapter = SavedAdapter(bookList) { book ->
             executor.execute {
-                try { bookDB.bookDao().removeSaved(id) }
-                catch (_: Exception) {
-                    runOnUiThread { if (!isDestroyed) Toast.makeText(this, "Could not remove the saved book.", Toast.LENGTH_SHORT).show() }
+                try {
+                    val savedAt = bookDB.bookDao().savedAt(book.id) ?: System.currentTimeMillis()
+                    bookDB.bookDao().removeSaved(book.id)
+                    runOnUiThread {
+                        if (!isDestroyed) Snackbar.make(binding.root, R.string.pm_removed, Snackbar.LENGTH_LONG)
+                            .setAction(R.string.pm_undo) {
+                                executor.execute { bookDB.bookDao().save(SavedBookEntity(book.id, savedAt)) }
+                            }.show()
+                    }
+                } catch (_: Exception) {
+                    runOnUiThread { if (!isDestroyed) Toast.makeText(this, R.string.pm_error_remove, Toast.LENGTH_SHORT).show() }
                 }
             }
         }
+        binding.btnBrowse.setOnClickListener { finish() }
         binding.recyclerLibrary.layoutManager = LinearLayoutManager(this)
         binding.recyclerLibrary.adapter = adapter
         bookDB.bookDao().observeSaved().observe(this) { books ->
@@ -46,7 +57,9 @@ class LibraryActivity : AppCompatActivity() {
             bookList.addAll(books)
             adapter.notifyDataSetChanged()
             binding.tvCount.text = resources.getQuantityString(R.plurals.pm_book_count, books.size, books.size)
-            binding.tvEmpty.visibility = if (books.isEmpty()) View.VISIBLE else View.GONE
+            binding.tvCount.visibility = if (books.isEmpty()) View.GONE else View.VISIBLE
+            binding.recyclerLibrary.visibility = if (books.isEmpty()) View.GONE else View.VISIBLE
+            binding.emptyState.visibility = if (books.isEmpty()) View.VISIBLE else View.GONE
         }
     }
 
